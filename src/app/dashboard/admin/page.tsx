@@ -1,5 +1,6 @@
 import { Role, RuleMode } from "@prisma/client";
-import { createUserAction, updateApprovalFlowAction, updateSettingsAction } from "@/app/actions";
+import { updateApprovalFlowAction, updateSettingsAction } from "@/app/actions";
+import { AdminUserForm } from "@/components/admin-user-form";
 import { getCurrentUser } from "@/lib/auth";
 import { getDashboardData } from "@/lib/queries";
 
@@ -119,60 +120,7 @@ export default async function AdminPage() {
         <section className="panel">
         <p className="eyebrow">User Management</p>
         <h2>Add team members</h2>
-        <form action={createUserAction} className="form-grid">
-          <label>
-            Name
-            <input name="name" required />
-          </label>
-          <label>
-            Email
-            <input name="email" type="email" required />
-          </label>
-          <label>
-            Password
-            <input name="password" type="password" minLength={6} required />
-          </label>
-          <label>
-            Role
-            <select name="role" defaultValue={Role.EMPLOYEE}>
-              {Object.values(Role).map((role) => (
-                <option key={role} value={role}>
-                  {role}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Title
-            <input name="title" />
-          </label>
-          <label>
-            Manager
-            <select name="managerId" defaultValue="">
-              <option value="">None</option>
-              {data.users.map((member) => (
-                <option key={member.id} value={member.id}>
-                  {member.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="stack-row" style={{ alignItems: "end" }}>
-            <input name="isFinanceApprover" type="checkbox" style={{ width: 18, height: 18 }} />
-            Finance approver
-          </label>
-          <label className="stack-row" style={{ alignItems: "end" }}>
-            <input name="isDirectorApprover" type="checkbox" style={{ width: 18, height: 18 }} />
-            Director approver
-          </label>
-          <label className="stack-row" style={{ alignItems: "end" }}>
-            <input name="isSpecialApprover" type="checkbox" style={{ width: 18, height: 18 }} />
-            Special approver
-          </label>
-          <div className="form-grid__full form-actions">
-            <button type="submit" className="primary-button">Create User</button>
-          </div>
-        </form>
+        <AdminUserForm users={data.users.map((member) => ({ id: member.id, name: member.name }))} />
         </section>
       </section>
     </div>

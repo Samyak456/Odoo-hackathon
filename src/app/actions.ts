@@ -72,6 +72,11 @@ function normalizeBoolean(value: FormDataEntryValue | null) {
   return value === "on" || value === "true";
 }
 
+export type FormActionState = {
+  error?: string;
+  success?: string;
+};
+
 export async function signupAction(formData: FormData) {
   const values = signupSchema.parse({
     name: formData.get("name"),
@@ -273,6 +278,22 @@ export async function createUserAction(formData: FormData) {
   }
 
   revalidatePath("/dashboard/admin");
+}
+
+export async function createUserActionState(
+  _previousState: FormActionState,
+  formData: FormData,
+): Promise<FormActionState> {
+  try {
+    await createUserAction(formData);
+    return {
+      success: "Team member created successfully.",
+    };
+  } catch (error) {
+    return {
+      error: error instanceof Error ? error.message : "Unable to create the team member.",
+    };
+  }
 }
 
 export async function updateSettingsAction(formData: FormData) {
