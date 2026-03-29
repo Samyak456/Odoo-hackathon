@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { Role, RuleMode } from "@prisma/client";
+import { Prisma, Role, RuleMode } from "@prisma/client";
 import { z } from "zod";
 import { clearSession, createSession, hashPassword, requireRole, requireSession, verifyPassword } from "@/lib/auth";
 import { COUNTRY_CURRENCY_MAP, EXPENSE_CATEGORIES } from "@/lib/constants";
@@ -221,20 +221,56 @@ export async function createUserAction(formData: FormData) {
     isSpecialApprover: normalizeBoolean(formData.get("isSpecialApprover")),
   });
 
-  await db.user.create({
-    data: {
-      companyId: session.companyId,
-      name: values.name,
-      email: values.email.toLowerCase(),
-      passwordHash: await hashPassword(values.password),
-      role: values.role,
-      title: values.title,
-      managerId: values.managerId || null,
-      isFinanceApprover: values.isFinanceApprover ?? false,
-      isDirectorApprover: values.isDirectorApprover ?? false,
-      isSpecialApprover: values.isSpecialApprover ?? false,
-    },
+  const normalizedEmail = values.email.toLowerCase();
+  const normalizedTitle = values.title?.trim() ? values.title.trim() : null;
+  const normalizedManagerId = values.managerId?.trim() ? values.managerId.trim() : null;
+
+  const existingUser = await db.user.findUnique({
+    where: { email: normalizedEmail },
   });
+
+  if (existingUser) {
+    throw new Error("A team member with this email already exists.");
+  }
+
+  if (normalizedManagerId) {
+    const manager = await db.user.findFirst({
+      where: {
+        id: normalizedManagerId,
+        companyId: session.companyId,
+      },
+    });
+
+    if (!manager) {
+      throw new Error("Selected manager was not found in this company.");
+    }
+  }
+
+  try {
+    await db.user.create({
+      data: {
+        companyId: session.companyId,
+        name: values.name.trim(),
+        email: normalizedEmail,
+        passwordHash: await hashPassword(values.password),
+        role: values.role,
+        title: normalizedTitle,
+        managerId: normalizedManagerId,
+        isFinanceApprover: values.isFinanceApprover ?? false,
+        isDirectorApprover: values.isDirectorApprover ?? false,
+        isSpecialApprover: values.isSpecialApprover ?? false,
+      },
+    });
+  } catch (error) {
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2002"
+    ) {
+      throw new Error("A team member with this email already exists.");
+    }
+
+    throw new Error("Unable to create the team member right now. Please review the form and try again.");
+  }
 
   revalidatePath("/dashboard/admin");
 }

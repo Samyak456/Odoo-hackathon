@@ -9,10 +9,6 @@ export default async function HomePage() {
     <main className="landing">
       <section className="landing__hero landing__hero--professional">
         <div className="hero-card hero-card--primary">
-          <div className="hero-card__kicker">
-            <div className="hero-card__brand-mark">R</div>
-            <span>Reimbursely</span>
-          </div>
           <h1>Expense approvals, policy controls, and receipt capture in one workspace.</h1>
           <p>
             Manage reimbursements with structured approval flows, receipt-assisted data entry,
