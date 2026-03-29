@@ -1,0 +1,20 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Odoo framework (DO NOT PUSH)
+odoo/
+
+# PostgreSQL config secrets
+odoo.conf
+
+# Node
+node_modules/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

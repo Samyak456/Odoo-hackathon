@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_reimbursement_expense_tree" model="ir.ui.view">
+        <field name="name">reimbursement.expense.tree</field>
+        <field name="model">reimbursement.expense</field>
+        <field name="arch" type="xml">
+            <list string="Expenses">
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="date"/>
+                <field name="amount" sum="Total"/>
+                <field name="currency_id"/>
+                <field name="category"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_reimbursement_expense_form" model="ir.ui.view">
+        <field name="name">reimbursement.expense.form</field>
+        <field name="model">reimbursement.expense</field>
+        <field name="arch" type="xml">
+            <form string="Expense">
+                <header>
+                    <button name="action_submit_expense" string="Submit Expense" type="object"
+                            class="btn-primary"
+                            invisible="status != 'draft'"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="user_id"/>
+                            <field name="date"/>
+                            <field name="status"/>
+                        </group>
+                        <group>
+                            <field name="amount"/>
+                            <field name="currency_id"/>
+                            <field name="category"/>
+                            <field name="policy_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                    </group>
+                    <group string="Receipts (OCR-ready)">
+                        <field name="receipt_attachment_ids" widget="many2many_binary"/>
+                        <field name="receipt_ocr_payload"/>
+                    </group>
+                    <notebook>
+                        <page string="Approvals">
+                            <field name="approval_ids" readonly="1">
+                                <list>
+                                    <field name="sequence"/>
+                                    <field name="step_level"/>
+                                    <field name="approver_id"/>
+                                    <field name="status"/>
+                                    <field name="comments"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_reimbursement_expense" model="ir.actions.act_window">
+        <field name="name">My Expenses</field>
+        <field name="res_model">reimbursement.expense</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('user_id', '=', uid)]</field>
+        <field name="context">{'default_user_id': uid}</field>
+    </record>
+
+    <record id="action_reimbursement_expense_all" model="ir.actions.act_window">
+        <field name="name">All Expenses</field>
+        <field name="res_model">reimbursement.expense</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

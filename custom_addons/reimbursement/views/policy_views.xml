@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_reimbursement_policy_tree" model="ir.ui.view">
+        <field name="name">reimbursement.policy.tree</field>
+        <field name="model">reimbursement.policy</field>
+        <field name="arch" type="xml">
+            <list string="Policies">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_reimbursement_policy_form" model="ir.ui.view">
+        <field name="name">reimbursement.policy.form</field>
+        <field name="model">reimbursement.policy</field>
+        <field name="arch" type="xml">
+            <form string="Reimbursement Policy">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="company_id"/>
+                        <field name="active"/>
+                    </group>
+                    <group string="Conditional rules">
+                        <field name="enable_percentage_rule"/>
+                        <field name="percentage_threshold" invisible="not enable_percentage_rule"/>
+                        <field name="enable_cfo_override"/>
+                        <field name="cfo_user_id" invisible="not enable_cfo_override"/>
+                    </group>
+                    <notebook>
+                        <page string="Approval steps">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="step_level"/>
+                                    <field name="approver_mode"/>
+                                    <field name="approver_user_id"/>
+                                    <field name="pool_user_ids" widget="many2many_tags"/>
+                                    <field name="pool_threshold_percent"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_reimbursement_policy" model="ir.actions.act_window">
+        <field name="name">Approval Policies</field>
+        <field name="res_model">reimbursement.policy</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

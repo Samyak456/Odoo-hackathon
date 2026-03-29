@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="reimbursement_policy_default" model="reimbursement.policy">
+            <field name="name">Default sequential approval</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="active" eval="True"/>
+            <field name="enable_percentage_rule" eval="False"/>
+            <field name="enable_cfo_override" eval="False"/>
+        </record>
+
+        <record id="reimbursement_policy_default_line_manager" model="reimbursement.policy.line">
+            <field name="policy_id" ref="reimbursement_policy_default"/>
+            <field name="name">Line Manager</field>
+            <field name="sequence" eval="10"/>
+            <field name="step_level">manager</field>
+            <field name="approver_mode">single</field>
+        </record>
+
+        <record id="base.main_company" model="res.company">
+            <field name="reimbursement_default_policy_id" ref="reimbursement_policy_default"/>
+        </record>
+    </data>
+</odoo>

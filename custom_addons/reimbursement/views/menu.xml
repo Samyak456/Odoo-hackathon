@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_reimbursement_root" name="Reimbursement" sequence="25"/>
+
+    <menuitem id="menu_reimbursement_expense" name="Expenses" parent="menu_reimbursement_root" sequence="10"
+              action="action_reimbursement_expense" groups="group_reimbursement_employee"/>
+
+    <menuitem id="menu_reimbursement_approval" name="Pending Approvals" parent="menu_reimbursement_root" sequence="20"
+              action="action_reimbursement_approval_pending" groups="group_reimbursement_manager"/>
+
+    <menuitem id="menu_reimbursement_config" name="Configuration" parent="menu_reimbursement_root" sequence="90"
+              groups="group_reimbursement_admin"/>
+
+    <menuitem id="menu_reimbursement_policy" name="Policies" parent="menu_reimbursement_config" sequence="10"
+              action="action_reimbursement_policy"/>
+
+    <menuitem id="menu_reimbursement_expense_all" name="All Expenses" parent="menu_reimbursement_config" sequence="20"
+              action="action_reimbursement_expense_all"/>
+</odoo>
