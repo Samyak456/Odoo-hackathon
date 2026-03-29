@@ -10,7 +10,17 @@ odoo/
 odoo.conf
 
 # Node
-node_modules/
+node_modules
+.next
+.vercel
+dist
+coverage
+*.log
+.env
+.env.local
+prisma/dev.db
+prisma/dev.db-journal
+repo_upstream
 
 # VS Code
 .vscode/

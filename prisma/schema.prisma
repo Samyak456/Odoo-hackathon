@@ -1,0 +1,134 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  MANAGER
+  EMPLOYEE
+}
+
+enum ExpenseStatus {
+  DRAFT
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SKIPPED
+}
+
+enum RuleMode {
+  SEQUENTIAL
+  PERCENTAGE
+  SPECIFIC
+  HYBRID
+}
+
+model Company {
+  id                     String      @id @default(cuid())
+  name                   String
+  country                String
+  defaultCurrency        String
+  requireManagerApproval Boolean     @default(true)
+  minApprovalPercent     Int         @default(100)
+  ruleMode               RuleMode    @default(SEQUENTIAL)
+  createdAt              DateTime    @default(now())
+  updatedAt              DateTime    @updatedAt
+  users                  User[]
+  expenses               Expense[]
+  approverTemplates      ApproverTemplate[]
+}
+
+model User {
+  id                    String             @id @default(cuid())
+  companyId             String
+  email                 String             @unique
+  passwordHash          String
+  name                  String
+  role                  Role               @default(EMPLOYEE)
+  title                 String?
+  isFinanceApprover     Boolean            @default(false)
+  isDirectorApprover    Boolean            @default(false)
+  isSpecialApprover     Boolean            @default(false)
+  managerId             String?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  manager               User?              @relation("ManagerRelationship", fields: [managerId], references: [id])
+  directReports         User[]             @relation("ManagerRelationship")
+  submittedExpenses     Expense[]          @relation("ExpenseSubmitter")
+  approvals             ExpenseApproval[]
+  approvalTemplates     ApproverTemplate[]
+  approvalRuleOverride  CompanyRuleOverride?
+}
+
+model Expense {
+  id                      String            @id @default(cuid())
+  companyId               String
+  submittedById           String
+  title                   String
+  amount                  Float
+  currency                String
+  amountInCompanyCurrency Float
+  category                String
+  description             String
+  spentAt                 DateTime
+  receiptText             String?
+  merchantName            String?
+  status                  ExpenseStatus     @default(PENDING)
+  currentApprovalIndex    Int               @default(0)
+  lastDecisionComment     String?
+  createdAt               DateTime          @default(now())
+  updatedAt               DateTime          @updatedAt
+  company                 Company           @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  submittedBy             User              @relation("ExpenseSubmitter", fields: [submittedById], references: [id], onDelete: Cascade)
+  approvals               ExpenseApproval[]
+}
+
+model ExpenseApproval {
+  id          String         @id @default(cuid())
+  expenseId   String
+  approverId  String
+  sequence    Int
+  roleLabel   String
+  status      ApprovalStatus @default(PENDING)
+  comment     String?
+  decidedAt   DateTime?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  expense     Expense        @relation(fields: [expenseId], references: [id], onDelete: Cascade)
+  approver    User           @relation(fields: [approverId], references: [id], onDelete: Cascade)
+}
+
+model ApproverTemplate {
+  id         String   @id @default(cuid())
+  companyId  String
+  approverId String
+  sequence   Int
+  label      String
+  company    Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  approver   User     @relation(fields: [approverId], references: [id], onDelete: Cascade)
+
+  @@unique([companyId, sequence])
+}
+
+model CompanyRuleOverride {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  companyId       String
+  actsAsVip       Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
