@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BrainCircuit, CheckCheck, ScanText, ShieldCheck } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, CheckCheck, ReceiptText, ShieldCheck, TrendingUp } from "lucide-react";
 import { getSession } from "@/lib/auth";
 
 export default async function HomePage() {
@@ -7,55 +7,72 @@ export default async function HomePage() {
 
   return (
     <main className="landing">
-      <section className="landing__hero">
-        <div className="hero-card">
-          <span className="eyebrow">Winning hackathon angle</span>
-          <h1>Reimbursements that move as fast as the teams spending the money.</h1>
+      <section className="landing__hero landing__hero--professional">
+        <div className="hero-card hero-card--primary">
+          <div className="hero-card__kicker">
+            <div className="hero-card__brand-mark">R</div>
+            <span>Reimbursely</span>
+          </div>
+          <h1>Expense approvals, policy controls, and receipt capture in one workspace.</h1>
           <p>
-            Reimbursely combines OCR receipt intake, multi-level approval routing, hybrid approval rules,
-            and company-currency normalization in one sharp demo-ready workflow.
+            Manage reimbursements with structured approval flows, receipt-assisted data entry,
+            role-based access, and company-currency visibility for every claim.
           </p>
           <div className="hero-actions">
             <Link href={session ? "/dashboard" : "/signup"} className="primary-button">
-              {session ? "Open Dashboard" : "Launch Workspace"}
+              {session ? "Open Workspace" : "Create Workspace"}
               <ArrowRight size={16} />
             </Link>
             <Link href="/login" className="secondary-button">
-              Use Demo Login
+              Sign In
             </Link>
           </div>
-          <div className="hero-grid">
-            <div className="feature-card">
-              <ShieldCheck size={20} />
-              <h3>Control</h3>
-              <p>Company bootstrap, role management, manager relationships, and admin override.</p>
+          <div className="hero-metrics">
+            <div>
+              <strong>3-step</strong>
+              <span>approval routing</span>
             </div>
-            <div className="feature-card">
-              <CheckCheck size={20} />
-              <h3>Workflow</h3>
-              <p>Manager-first approval, sequenced approvers, and hybrid percentage or VIP rules.</p>
+            <div>
+              <strong>OCR-assisted</strong>
+              <span>expense intake</span>
             </div>
-            <div className="feature-card">
-              <ScanText size={20} />
-              <h3>OCR</h3>
-              <p>Scan receipts and prefill amount, date, merchant, description, and category.</p>
+            <div>
+              <strong>Hybrid</strong>
+              <span>rule engine</span>
             </div>
           </div>
         </div>
-        <div className="hero-card">
-          <span className="eyebrow">Pitch narrative</span>
-          <div className="panel-stack">
-            <div className="panel">
-              <strong>Pain is obvious.</strong>
-              <p>Manual reimbursement flows are slow, opaque, and messy across currencies and approval chains.</p>
+        <div className="hero-card hero-card--secondary">
+          <div className="feature-grid">
+            <div className="feature-card">
+              <ShieldCheck size={20} />
+              <h3>Governance</h3>
+              <p>Assign roles, define reporting managers, configure VIP approvers, and adjust policy thresholds.</p>
             </div>
-            <div className="panel">
-              <strong>Demo is complete.</strong>
-              <p>Signup, role setup, employee submission, approver inboxes, and OCR are all live in one app.</p>
+            <div className="feature-card">
+              <CheckCheck size={20} />
+              <h3>Approval Operations</h3>
+              <p>Track every stage clearly with sequential approvals, comments, and conditional routing logic.</p>
             </div>
-            <div className="panel">
-              <strong>AI is practical.</strong>
-              <p><BrainCircuit size={16} style={{ verticalAlign: "middle", marginRight: 6 }} />OCR removes tedious manual entry instead of being decorative.</p>
+            <div className="feature-card">
+              <ReceiptText size={20} />
+              <h3>Receipt Intake</h3>
+              <p>Scan receipts to draft merchant, amount, date, category, and description for faster submissions.</p>
+            </div>
+            <div className="feature-card">
+              <TrendingUp size={20} />
+              <h3>Visibility</h3>
+              <p>Normalize expense values into the company currency and surface risk indicators for reviewers.</p>
+            </div>
+            <div className="feature-card">
+              <BriefcaseBusiness size={20} />
+              <h3>Team Structure</h3>
+              <p>Support employee, manager, and admin workflows with a shared operational view of claims.</p>
+            </div>
+            <div className="feature-card">
+              <ArrowRight size={20} />
+              <h3>Ready to Use</h3>
+              <p>Use the sample workspace for review, or create your own company workspace and start operating immediately.</p>
             </div>
           </div>
         </div>

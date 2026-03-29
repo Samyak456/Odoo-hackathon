@@ -7,7 +7,7 @@ export default function SignupPage() {
     <main className="auth-layout">
       <AuthCard
         title="Create your company workspace"
-        description="First signup creates the company, assigns the country currency, and makes you the admin."
+        description="Create a company workspace, assign the local currency, and start with an admin account."
         footer={<p>Already have access? <Link href="/login">Sign in</Link></p>}
       >
         <form action={signupAction} className="form-grid">
